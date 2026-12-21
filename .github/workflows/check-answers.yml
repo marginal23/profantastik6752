@@ -1,0 +1,26 @@
+name: Check answers
+
+# Runs when a Pull Request to main is opened and after every new commit in it
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check-answers:
+    name: Build and check answers
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v7
+
+      # The quotes are required: the file name contains the # character
+      - name: Build program with g++ (C++17)
+        run: g++ -std=c++17 -Wall -Wextra "LAB#.cpp" -o solution
+
+      # Exit code 1 of the script makes this step and the whole check fail
+      - name: Check answers on two tests
+        run: python3 tests/check_answers.py ./solution
