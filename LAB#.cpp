@@ -37,7 +37,7 @@ int main() {
     gamma = asin((r * sin(radians)) / l);
 
     // Precise formula
-    v = -(r * radians / t) * (sin(radians - gamma) / cos(gamma));
+    v = -(r * radians / t) * (sin(radians + gamma) / cos(gamma));
 
     // Approximate formula
     vApprox = -(r * radians / t) * (sin(radians) + (r * sin(radians) * cos(radians)) / l);
