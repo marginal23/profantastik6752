@@ -10,7 +10,7 @@
 using namespace std;
 
 int main() {
-    const double pi = 3.14;
+    const double pi = acos(-1.0);
     double v, r, t, phi, gamma, omega, radians, l;
     double vApprox;
 
